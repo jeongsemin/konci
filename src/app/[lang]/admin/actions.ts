@@ -4,7 +4,8 @@ import { revalidatePath } from "next/cache";
 import { after } from "next/server";
 import { hasLocale } from "@/i18n/config";
 import { checkRoleChange, parseEmail, type RoleError } from "@/lib/admin-roles";
-import { getProfile } from "@/lib/auth";
+import { audit } from "@/lib/admin-audit";
+import { getAdminProfile } from "@/lib/auth";
 import { hasRoomForManager } from "@/lib/manager-input";
 import { pickSuspendTargets } from "@/lib/member-filters";
 import { memberMailConfigured, sendDecisionMail } from "@/lib/receipt-alert";
@@ -16,8 +17,8 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export async function decideReceipt(form: FormData) {
   // Re-check authorization here: server actions are public endpoints.
-  const profile = await getProfile();
-  if (!profile?.is_admin) throw new Error("forbidden");
+  const profile = await getAdminProfile();
+  if (!profile) throw new Error("forbidden");
 
   const receiptId = String(form.get("receiptId") ?? "");
   const decision = form.get("decision");
@@ -40,8 +41,10 @@ export async function decideReceipt(form: FormData) {
     .select("user_id, hospital_id, hospitals(name, name_en)");
   if (error) throw new Error("update failed");
 
-  // Tell the member, after the response so the admin isn't kept waiting.
   const row = decided?.[0];
+  if (row) await audit(profile.id, { action: "receipt.decide", targetType: "receipt", targetIds: [receiptId], detail: { decision, member: row.user_id } });
+
+  // Tell the member, after the response so the admin isn't kept waiting.
   if (row && memberMailConfigured()) {
     after(async () => {
       const { data: user } = await admin.auth.admin.getUserById(row.user_id);
@@ -64,8 +67,8 @@ export async function decideReceipt(form: FormData) {
 
 /** Suspends or restores the checked members. Administrators and the acting admin are never suspended. */
 export async function setSuspension(form: FormData) {
-  const profile = await getProfile();
-  if (!profile?.is_admin) throw new Error("forbidden");
+  const profile = await getAdminProfile();
+  if (!profile) throw new Error("forbidden");
 
   const decision = form.get("decision");
   if (decision !== "suspend" && decision !== "restore") throw new Error("invalid decision");
@@ -82,10 +85,12 @@ export async function setSuspension(form: FormData) {
         .from("suspensions")
         .upsert(targets.map((id) => ({ user_id: id, reason: reason || null, suspended_by: profile.id })), { onConflict: "user_id" });
       if (error) throw new Error("suspend failed");
+      await audit(profile.id, { action: "member.suspend", targetType: "member", targetIds: targets });
     }
   } else {
     const { error } = await admin.from("suspensions").delete().in("user_id", ids);
     if (error) throw new Error("restore failed");
+    await audit(profile.id, { action: "member.restore", targetType: "member", targetIds: ids });
   }
 
   const lang = String(form.get("lang") ?? "");
@@ -97,8 +102,8 @@ export async function setSuspension(form: FormData) {
  * its author (never an administrator, never the person acting).
  */
 export async function resolveReports(form: FormData) {
-  const profile = await getProfile();
-  if (!profile?.is_admin) throw new Error("forbidden");
+  const profile = await getAdminProfile();
+  if (!profile) throw new Error("forbidden");
 
   const reviewId = String(form.get("reviewId") ?? "");
   const decision = form.get("decision");
@@ -136,6 +141,7 @@ export async function resolveReports(form: FormData) {
     .eq("review_id", reviewId)
     .eq("status", "open");
   if (error) throw new Error("update failed");
+  await audit(profile.id, { action: "report.resolve", targetType: "review", targetIds: [reviewId], detail: { decision, author: review.user_id } });
 
   const lang = String(form.get("lang") ?? "");
   revalidatePath(`/${hasLocale(lang) ? lang : "en"}/admin/reports`);
@@ -143,14 +149,15 @@ export async function resolveReports(form: FormData) {
 
 /** Shows a hidden review again. It doesn't reopen the reports or lift a suspension. */
 export async function restoreReview(form: FormData) {
-  const profile = await getProfile();
-  if (!profile?.is_admin) throw new Error("forbidden");
+  const profile = await getAdminProfile();
+  if (!profile) throw new Error("forbidden");
 
   const reviewId = String(form.get("reviewId") ?? "");
   if (!UUID.test(reviewId)) throw new Error("invalid review");
 
   const { error } = await createAdminClient().from("reviews").update({ hidden_at: null }).eq("id", reviewId);
   if (error) throw new Error("restore failed");
+  await audit(profile.id, { action: "review.restore", targetType: "review", targetIds: [reviewId] });
 
   const lang = String(form.get("lang") ?? "");
   revalidatePath(`/${hasLocale(lang) ? lang : "en"}/admin/reports`);
@@ -161,8 +168,8 @@ export async function restoreReview(form: FormData) {
  * next HIRA import and writes the history, all in one database transaction (apply_edit_request).
  */
 export async function decideEdit(form: FormData) {
-  const profile = await getProfile();
-  if (!profile?.is_admin) throw new Error("forbidden");
+  const profile = await getAdminProfile();
+  if (!profile) throw new Error("forbidden");
 
   const requestId = String(form.get("requestId") ?? "");
   const decision = form.get("decision");
@@ -187,6 +194,7 @@ export async function decideEdit(form: FormData) {
       .eq("status", "open");
     if (error) throw new Error("reject failed");
   }
+  await audit(profile.id, { action: "edit.decide", targetType: "edit_request", targetIds: [requestId], detail: { decision } });
 
   const lang = hasLocale(String(form.get("lang") ?? "")) ? String(form.get("lang")) : "en";
   revalidatePath(`/${lang}/admin/edits`);
@@ -195,8 +203,8 @@ export async function decideEdit(form: FormData) {
 
 /** Shows a hospital as open again after a closure or move was approved by mistake (or reversed). */
 export async function reopenHospital(form: FormData) {
-  const profile = await getProfile();
-  if (!profile?.is_admin) throw new Error("forbidden");
+  const profile = await getAdminProfile();
+  if (!profile) throw new Error("forbidden");
 
   const hospitalId = String(form.get("hospitalId") ?? "");
   if (!UUID.test(hospitalId)) throw new Error("invalid hospital");
@@ -204,6 +212,7 @@ export async function reopenHospital(form: FormData) {
   // 'not_closed' means someone else already did it: nothing to do.
   const { error } = await createAdminClient().rpc("reopen_hospital", { p_hospital: hospitalId, p_admin: profile.id });
   if (error) throw new Error("reopen failed");
+  await audit(profile.id, { action: "hospital.reopen", targetType: "hospital", targetIds: [hospitalId] });
 
   const lang = hasLocale(String(form.get("lang") ?? "")) ? String(form.get("lang")) : "en";
   revalidatePath(`/${lang}/admin/edits`);
@@ -215,8 +224,8 @@ export async function reopenHospital(form: FormData) {
  * MAX_MANAGERS active managers; approving past that does nothing (the page disables the button).
  */
 export async function decideManager(form: FormData) {
-  const profile = await getProfile();
-  if (!profile?.is_admin) throw new Error("forbidden");
+  const profile = await getAdminProfile();
+  if (!profile) throw new Error("forbidden");
 
   const managerId = String(form.get("managerId") ?? "");
   const decision = form.get("decision");
@@ -249,6 +258,7 @@ export async function decideManager(form: FormData) {
     .eq("id", managerId)
     .eq("status", "pending");
   if (error) throw new Error("update failed");
+  await audit(profile.id, { action: "manager.decide", targetType: "manager_application", targetIds: [managerId], detail: { decision } });
   // A rejected application's proof is no longer needed: delete it (an approved one is kept while the role lasts).
   if (decision === "reject") await removeStored(admin, "manager-proofs", [application.proof_path]);
 
@@ -260,8 +270,8 @@ export async function decideManager(form: FormData) {
 
 /** Ends a manager's assignment. Edit requests they already sent stay in the queue. */
 export async function revokeManager(form: FormData) {
-  const profile = await getProfile();
-  if (!profile?.is_admin) throw new Error("forbidden");
+  const profile = await getAdminProfile();
+  if (!profile) throw new Error("forbidden");
 
   const managerId = String(form.get("managerId") ?? "");
   if (!UUID.test(managerId)) throw new Error("invalid manager");
@@ -275,6 +285,7 @@ export async function revokeManager(form: FormData) {
     .eq("id", managerId)
     .eq("status", "active");
   if (error) throw new Error("revoke failed");
+  await audit(profile.id, { action: "manager.revoke", targetType: "manager_application", targetIds: [managerId] });
   // The role has ended, so the proof document is deleted too.
   if (application) await removeStored(admin, "manager-proofs", [application.proof_path]);
 
@@ -306,8 +317,8 @@ async function findUserIdByEmail(admin: ReturnType<typeof createAdminClient>, em
 }
 
 export async function grantAdmin(_prev: GrantState, form: FormData): Promise<GrantState> {
-  const profile = await getProfile();
-  if (!profile?.is_admin) return { error: "forbidden" };
+  const profile = await getAdminProfile();
+  if (!profile) return { error: "forbidden" };
 
   const email = parseEmail(form.get("email"));
   if (!email) return { error: "invalidEmail" };
@@ -324,6 +335,7 @@ export async function grantAdmin(_prev: GrantState, form: FormData): Promise<Gra
 
   const { error } = await admin.from("profiles").update({ is_admin: true }).eq("id", userId);
   if (error) return { error: "generic" };
+  await audit(profile.id, { action: "admin.grant", targetType: "member", targetIds: [userId] });
 
   const lang = String(form.get("lang") ?? "");
   revalidatePath(`/${hasLocale(lang) ? lang : "en"}/admin`);
@@ -331,8 +343,8 @@ export async function grantAdmin(_prev: GrantState, form: FormData): Promise<Gra
 }
 
 export async function revokeAdmin(form: FormData) {
-  const profile = await getProfile();
-  if (!profile?.is_admin) throw new Error("forbidden");
+  const profile = await getAdminProfile();
+  if (!profile) throw new Error("forbidden");
 
   const targetId = String(form.get("userId") ?? "");
   if (!UUID.test(targetId)) throw new Error("invalid user");
@@ -344,6 +356,7 @@ export async function revokeAdmin(form: FormData) {
 
   const { error } = await admin.from("profiles").update({ is_admin: false }).eq("id", targetId).eq("is_admin", true);
   if (error) throw new Error("update failed");
+  await audit(profile.id, { action: "admin.revoke", targetType: "member", targetIds: [targetId] });
 
   // Two admins demoting each other at the same moment could both pass the check above.
   if ((await adminCount(admin)) === 0) await admin.from("profiles").update({ is_admin: true }).eq("id", targetId);

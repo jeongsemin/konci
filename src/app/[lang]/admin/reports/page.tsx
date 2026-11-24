@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { Info } from "lucide-react";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
-import { requireProfile } from "@/lib/auth";
+import { audit } from "@/lib/admin-audit";
+import { requireAdmin } from "@/lib/auth";
 import { REPORT_REASONS, groupReports } from "@/lib/report-input";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { Container } from "@/components/container";
@@ -33,8 +34,8 @@ const fill = (template: string, values: Record<string, string | number>) =>
 export default async function ReportsPage({ params }: PageProps<"/[lang]/admin/reports">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
-  const profile = await requireProfile(lang, `/${lang}/admin/reports`);
-  if (!profile.is_admin) notFound();
+  const profile = await requireAdmin(lang, `/${lang}/admin/reports`);
+  await audit(profile.id, { action: "reports.view" });
   const dict = await getDictionary(lang);
   const t = dict.admin.reports;
   const r = dict.reviewDetail.report;

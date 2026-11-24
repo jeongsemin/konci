@@ -1,7 +1,8 @@
 import { notFound } from "next/navigation";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
-import { requireProfile } from "@/lib/auth";
+import { audit } from "@/lib/admin-audit";
+import { requireAdmin } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { AdminView, type AdminItem, type Counts, type QueueItem, type RecentItem } from "./admin-view";
 import type { Metadata } from "next";
@@ -20,8 +21,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/admin">): 
 export default async function AdminPage({ params }: PageProps<"/[lang]/admin">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
-  const profile = await requireProfile(lang, `/${lang}/admin`);
-  if (!profile.is_admin) notFound();
+  const profile = await requireAdmin(lang, `/${lang}/admin`);
   const dict = await getDictionary(lang);
 
   const admin = createAdminClient();
@@ -39,7 +39,7 @@ export default async function AdminPage({ params }: PageProps<"/[lang]/admin">) 
     admin
       .from("receipts")
       .select(
-        "id, storage_path, created_at, ocr_store_name, ocr_paid_on, ocr_total, match_score, ocr_raw, hospitals(name), uploader:profiles!receipts_user_id_fkey(display_name)",
+        "id, user_id, storage_path, created_at, ocr_store_name, ocr_paid_on, ocr_total, match_score, ocr_raw, hospitals(name), uploader:profiles!receipts_user_id_fkey(display_name)",
       )
       .eq("status", "pending")
       .order("created_at")
@@ -72,6 +72,16 @@ export default async function AdminPage({ params }: PageProps<"/[lang]/admin">) 
       };
     }),
   );
+
+  // Opening the queue shows receipt photos (sensitive information): record whose.
+  if (queue.length > 0) {
+    await audit(profile.id, {
+      action: "receipts.view",
+      targetType: "receipt",
+      targetIds: queue.map((q) => q.id),
+      detail: { members: [...new Set((queueRows ?? []).map((r) => r.user_id))] },
+    });
+  }
 
   const recent: RecentItem[] = (recentRows ?? []).map((r) => ({
     id: r.id,

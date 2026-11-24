@@ -787,6 +787,19 @@
       "body": "Answer members' suggestions and update their status. Only the author and administrators can see them.",
       "open": "Open the board",
       "count": "{n} waiting"
+    },
+    "mfa": {
+      "title": "Administrator two-step verification",
+      "enrollIntro": "To open the admin screens, register an authenticator app (Google Authenticator, Microsoft Authenticator, 1Password and so on). Scan the QR code below with the app or type in the setup key, then enter the 6-digit code the app shows.",
+      "verifyIntro": "Enter the 6-digit code shown in your authenticator app. You are asked once each time you sign in.",
+      "secretLabel": "Setup key",
+      "codeLabel": "6-digit code",
+      "submit": "Verify",
+      "checking": "Checking…",
+      "invalid": "That code doesn't match. Enter the latest code shown in the app.",
+      "failed": "Two-step verification could not be completed. Please try again shortly.",
+      "lost": "If you can no longer use your authenticator app, ask another administrator or the operator to reset your two-step verification.",
+      "feedbackLink": "Verify as an administrator to see and answer every suggestion"
     }
   },
   "common": {

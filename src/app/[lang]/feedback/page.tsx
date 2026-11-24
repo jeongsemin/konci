@@ -2,7 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
-import { getProfile } from "@/lib/auth";
+import { audit } from "@/lib/admin-audit";
+import { getAdminProfile, getProfile, mfaPath } from "@/lib/auth";
 import {
   FEEDBACK_STATUSES,
   isFeedbackStatus,
@@ -68,6 +69,8 @@ export default async function FeedbackPage({
   const dict = await getDictionary(lang);
   const t = dict.feedback;
   const profile = await getProfile();
+  // Administrator tools (every post, replies) only after the second factor in this session.
+  const isAdmin = profile?.is_admin ? Boolean(await getAdminProfile()) : false;
 
   // Suggestions are private: the database only returns the member's own posts (all of them for an
   // administrator), and a visitor who is not signed in gets no list at all.
@@ -82,6 +85,10 @@ export default async function FeedbackPage({
   if (filter) query = query.eq("status", filter);
   const { data } = profile ? await query : { data: [] };
   const posts = (data ?? []) as unknown as Post[];
+  // An administrator sees every member's suggestions: record whose.
+  if (isAdmin && profile && posts.length > 0) {
+    await audit(profile.id, { action: "feedback.view", targetType: "feedback", targetIds: posts.map((p) => p.id), detail: { members: [...new Set(posts.map((p) => p.user_id))] } });
+  }
 
   const fmt = (iso: string) =>
     new Date(iso).toLocaleDateString(lang, { dateStyle: "medium" });
@@ -134,6 +141,12 @@ export default async function FeedbackPage({
           </div>
         )}
 
+        {profile?.is_admin && !isAdmin && (
+          <Link href={mfaPath(lang, `/${lang}/feedback`)} className="inline-flex min-h-10 items-center text-sm font-bold text-brand underline">
+            {dict.admin.mfa.feedbackLink}
+          </Link>
+        )}
+
         {profile && (
           <nav aria-label={t.title} className="flex flex-wrap gap-2">
             {chips.map((c) => (
@@ -151,7 +164,7 @@ export default async function FeedbackPage({
 
         {!profile ? null : posts.length === 0 ? (
           <p className="text-sm text-muted">
-            {profile.is_admin ? t.emptyAdmin : t.empty}
+            {isAdmin ? t.emptyAdmin : t.empty}
           </p>
         ) : (
           <ul className="space-y-4">
@@ -200,7 +213,7 @@ export default async function FeedbackPage({
                     </div>
                   )}
 
-                  {profile?.is_admin ? (
+                  {isAdmin ? (
                     <form
                       action={replyFeedback}
                       className="space-y-3 rounded-sm border border-dashed border-border p-4"

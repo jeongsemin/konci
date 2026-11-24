@@ -3,7 +3,8 @@
 import { revalidatePath } from "next/cache";
 import { hasLocale } from "@/i18n/config";
 import { koFeedbackCategory, notifyAdmins } from "@/lib/admin-notify";
-import { getProfile } from "@/lib/auth";
+import { audit } from "@/lib/admin-audit";
+import { getAdminProfile } from "@/lib/auth";
 import { DAILY_POST_LIMIT, isUuid, parseFeedbackInput, parseReplyInput } from "@/lib/feedback-input";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
@@ -61,8 +62,8 @@ export async function deleteFeedback(form: FormData) {
 /** An administrator sets the status and writes (or clears) the public answer. */
 export async function replyFeedback(form: FormData) {
   // Server actions are public endpoints, so check the role here too.
-  const profile = await getProfile();
-  if (!profile?.is_admin) throw new Error("forbidden");
+  const profile = await getAdminProfile();
+  if (!profile) throw new Error("forbidden");
 
   const input = parseReplyInput((key) => {
     const v = form.get(key);
@@ -79,16 +80,18 @@ export async function replyFeedback(form: FormData) {
     })
     .eq("id", input.postId);
   if (error) throw new Error("update failed");
+  await audit(profile.id, { action: "feedback.reply", targetType: "feedback", targetIds: [input.postId], detail: { status: input.status } });
   refresh(form);
 }
 
 /** An administrator removes any post (spam, personal information). */
 export async function removeFeedback(form: FormData) {
-  const profile = await getProfile();
-  if (!profile?.is_admin) throw new Error("forbidden");
+  const profile = await getAdminProfile();
+  if (!profile) throw new Error("forbidden");
   const id = form.get("postId");
   if (!isUuid(id)) return;
   const { error } = await createAdminClient().from("feedback_posts").delete().eq("id", id);
   if (error) throw new Error("delete failed");
+  await audit(profile.id, { action: "feedback.remove", targetType: "feedback", targetIds: [id] });
   refresh(form);
 }

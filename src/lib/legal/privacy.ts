@@ -93,6 +93,8 @@ const ko: LegalDoc = {
       items: [
         "영수증과 증빙 서류는 비공개 저장소에 두고, 접근은 서버와 관리자 권한으로 제한합니다.",
         "데이터베이스에 행 단위 접근 제어를 적용하고, 관리자 계정을 제한합니다.",
+        "관리자는 로그인할 때마다 인증 앱으로 2단계 인증을 거쳐야 관리 기능과 영수증 등 개인정보에 접근할 수 있습니다.",
+        "관리자가 개인정보를 열람·처리한 기록(관리자 계정, 시각, 접속 IP, 대상, 수행한 업무)을 2년 이상 보관하고 정기적으로 점검합니다. 이 기록은 수정·삭제할 수 없으며, 회원이 탈퇴해도 법령에 따른 보관 의무 때문에 대상 회원의 식별값은 남습니다.",
         "전송 구간은 암호화(HTTPS)합니다.",
       ],
     },
@@ -198,6 +200,8 @@ const en: LegalDoc = {
       items: [
         "Receipts and proof documents are kept in private storage, and access is limited to the server and administrators.",
         "The database uses row-level access control and administrator accounts are limited.",
+        "Administrators must pass two-step verification with an authenticator app each time they sign in before they can use admin features or reach personal information such as receipts.",
+        "We keep a record of administrators viewing or handling personal information (account, time, IP address, whose information and what was done) for at least two years and review it regularly. The record cannot be changed or deleted, and because the law requires it to be kept, the member identifier in it remains even after the member leaves.",
         "Data in transit is encrypted (HTTPS).",
       ],
     },
@@ -303,6 +307,8 @@ const ja: LegalDoc = {
       items: [
         "領収書と証明書類は非公開ストレージに置き、アクセスをサーバーと管理者権限に限定します。",
         "データベースに行単位のアクセス制御を適用し、管理者アカウントを限定します。",
+        "管理者はログインのたびに認証アプリによる2段階認証を経なければ、管理機能や領収書などの個人情報にアクセスできません。",
+        "管理者が個人情報を閲覧・処理した記録(管理者アカウント、日時、接続IP、対象、行った業務)を2年以上保管し、定期的に点検します。この記録は変更・削除できず、法令上の保管義務のため、会員が退会しても対象会員の識別値は残ります。",
         "通信経路を暗号化(HTTPS)します。",
       ],
     },
@@ -408,6 +414,8 @@ const zh: LegalDoc = {
       items: [
         "收据和证明文件存放在非公开存储中,访问仅限服务器和管理员权限。",
         "数据库采用行级访问控制,并限制管理员账号。",
+        "管理员每次登录时都必须通过身份验证器应用完成两步验证,才能使用管理功能或访问收据等个人信息。",
+        "管理员查阅和处理个人信息的记录(管理员账号、时间、访问 IP、对象、执行的操作)至少保存两年并定期检查。该记录无法修改或删除;由于法律规定的保存义务,即使会员注销账号,记录中的会员标识值仍会保留。",
         "传输过程加密(HTTPS)。",
       ],
     },

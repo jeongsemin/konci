@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { Info } from "lucide-react";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
-import { requireProfile } from "@/lib/auth";
+import { audit } from "@/lib/admin-audit";
+import { requireAdmin } from "@/lib/auth";
 import { isEditField, type ClosureValue, type EditField } from "@/lib/edit-request";
 import { regionLabel } from "@/lib/region";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -37,8 +38,8 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/admin/edit
 export default async function EditsPage({ params }: PageProps<"/[lang]/admin/edits">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
-  const profile = await requireProfile(lang, `/${lang}/admin/edits`);
-  if (!profile.is_admin) notFound();
+  const profile = await requireAdmin(lang, `/${lang}/admin/edits`);
+  await audit(profile.id, { action: "edits.view" });
   const dict = await getDictionary(lang);
   const t = dict.admin.edits;
   const labels = dict.edit.fields;

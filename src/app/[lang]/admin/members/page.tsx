@@ -3,7 +3,8 @@ import { notFound, redirect } from "next/navigation";
 import { Info } from "lucide-react";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
-import { requireProfile } from "@/lib/auth";
+import { audit } from "@/lib/admin-audit";
+import { requireAdmin } from "@/lib/auth";
 import { AGE_GROUPS, COUNTRY_CODES, GENDERS } from "@/lib/member-details";
 import { PAGE_SIZE, STATUSES, hasMemberFilters, memberQuery, parseMemberFilters } from "@/lib/member-filters";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -41,8 +42,7 @@ const fill = (template: string, values: Record<string, string | number>) =>
 export default async function MembersPage({ params, searchParams }: PageProps<"/[lang]/admin/members">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
-  const profile = await requireProfile(lang, `/${lang}/admin/members`);
-  if (!profile.is_admin) notFound();
+  const profile = await requireAdmin(lang, `/${lang}/admin/members`);
   const dict = await getDictionary(lang);
   const t = dict.admin.members;
   const f = parseMemberFilters(await searchParams);
@@ -72,6 +72,16 @@ export default async function MembersPage({ params, searchParams }: PageProps<"/
   if (error) throw new Error(`admin_list_members failed: ${error.message}`);
   const list = (data ?? []) as Row[];
   if (list.length === 0 && f.page > 1) redirect(`/${lang}/admin/members${memberQuery(f, 1)}`);
+
+  // The list shows members' emails and profiles: record whose (the search words themselves stay out).
+  if (list.length > 0) {
+    await audit(profile.id, {
+      action: "members.view",
+      targetType: "member",
+      targetIds: list.map((r) => r.id),
+      detail: { page: f.page, searched: Boolean(f.q), country: f.country, age: f.age, gender: f.gender, status: f.status },
+    });
+  }
 
   const matching = list[0]?.total_count ?? 0;
   const pages = Math.max(1, Math.ceil(matching / PAGE_SIZE));

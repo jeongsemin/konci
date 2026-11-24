@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { Info } from "lucide-react";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
-import { requireProfile } from "@/lib/auth";
+import { audit } from "@/lib/admin-audit";
+import { requireAdmin } from "@/lib/auth";
 import { MAX_MANAGERS, hasRoomForManager } from "@/lib/manager-input";
 import { regionLabel } from "@/lib/region";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -28,8 +29,7 @@ const fill = (template: string, values: Record<string, string | number>) =>
 export default async function ManagersPage({ params }: PageProps<"/[lang]/admin/managers">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
-  const profile = await requireProfile(lang, `/${lang}/admin/managers`);
-  if (!profile.is_admin) notFound();
+  const profile = await requireAdmin(lang, `/${lang}/admin/managers`);
   const dict = await getDictionary(lang);
   const t = dict.admin.managers;
 
@@ -64,6 +64,16 @@ export default async function ManagersPage({ params }: PageProps<"/[lang]/admin/
       proofUrls.set(p.id, data?.signedUrl ?? null);
     }),
   );
+
+  // The queue shows applicants' emails and proof documents: record whose.
+  if ((pending ?? []).length > 0) {
+    await audit(profile.id, {
+      action: "managers.view",
+      targetType: "manager_application",
+      targetIds: (pending ?? []).map((p) => p.id),
+      detail: { members: [...emails.keys()] },
+    });
+  }
 
   const fmt = (iso: string) => new Date(iso).toLocaleString(lang, { dateStyle: "medium", timeStyle: "short" });
   const nameOf = (a: unknown) => (a as Named)?.display_name ?? "—";
