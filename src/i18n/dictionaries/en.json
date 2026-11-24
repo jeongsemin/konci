@@ -1024,8 +1024,17 @@
       " and the ",
       "."
     ],
+    "receiptConsentNotice": {
+      "title": "Collection and use of sensitive (health) information",
+      "items": [
+        "Purpose: an administrator looks at the receipt to confirm your visit and verify your review.",
+        "Items: the receipt photo (it may show the clinic name, payment date, amount and details of your treatment, which is health information).",
+        "Kept: while your review is published. It is deleted with the review, or 30 days after upload if you do not write one (once the check is finished, if it is pending).",
+        "You may refuse. Then you cannot write a receipt-verified review, but you can still use the rest of the Service."
+      ]
+    },
     "receiptConsent": [
-      "I agree that my receipt image is checked by an administrator and handled as described in the ",
+      "I agree to the collection and use of my receipt (including health information) as described above and in the ",
       "."
     ],
     "consentRequired": "Please agree to the receipt processing first.",

@@ -108,6 +108,7 @@ export default async function ReviewPage({ params }: PageProps<"/[lang]/hospital
               ...dict.review,
               errors: dict.errors,
               reasons: dict.reasons,
+              consentNotice: dict.legal.receiptConsentNotice,
               consent: dict.legal.receiptConsent,
               consentRequired: dict.legal.consentRequired,
               privacy: dict.legal.privacy,

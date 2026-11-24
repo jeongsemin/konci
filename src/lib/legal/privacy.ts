@@ -6,7 +6,7 @@ import type { LegalDoc } from "./types.ts";
 const ko: LegalDoc = {
   title: "개인정보처리방침",
   intro:
-    "KONCI(이하 \"서비스\")는 이용자의 개인정보를 소중히 다루며, 「개인정보 보호법」 등 관련 법령을 따릅니다. 이 방침은 서비스가 어떤 정보를 왜 모으고, 어떻게 쓰고 보관하며, 이용자가 어떤 권리를 갖는지 설명합니다.",
+    "KONCI(이하 \"서비스\")를 운영하는 {operator}(이하 \"운영자\")는 이용자의 개인정보를 소중히 다루며, 「개인정보 보호법」 등 관련 법령을 따릅니다. 이 방침은 서비스가 어떤 정보를 왜 모으고, 어떻게 쓰고 보관하며, 이용자가 어떤 권리를 갖는지 설명합니다.",
   sections: [
     {
       heading: "1. 수집하는 개인정보와 방법",
@@ -35,7 +35,7 @@ const ko: LegalDoc = {
       heading: "3. 영수증 등 민감한 정보의 처리",
       paragraphs: [
         "영수증 사진은 비공개 저장소에 보관되며 다른 이용자에게 공개되지 않습니다. 후기 검증을 위해 관리자가 영수증 사진을 직접 확인합니다.",
-        "영수증에 진료 내역이 포함되어 있을 수 있으므로, 영수증을 올리기 전에 이 처리에 동의하는지 확인합니다. 동의하지 않으면 영수증 인증이 필요한 후기는 쓸 수 없으며, 그 밖의 서비스는 그대로 이용할 수 있습니다. 주민등록번호, 카드 번호 등은 가리고 올리시길 권합니다.",
+        "영수증에는 진료 내역 등 건강에 관한 정보(민감정보)가 포함될 수 있으므로, 영수증을 올릴 때마다 수집·이용 목적, 항목, 보유 기간, 거부할 권리를 화면에 따로 안내하고 별도로 동의를 받으며, 동의한 시각을 기록합니다. 동의하지 않으면 영수증 인증이 필요한 후기는 쓸 수 없으며, 그 밖의 서비스는 그대로 이용할 수 있습니다. 주민등록번호, 카드 번호 등은 가리고 올리시길 권합니다.",
       ],
     },
     {
@@ -54,7 +54,7 @@ const ko: LegalDoc = {
         "회원 정보와 후기: 회원 탈퇴 또는 삭제 요청 시까지",
         "영수증 이미지와 심사 기록: 해당 후기가 게시되어 있는 동안입니다. 후기를 삭제하면 함께 삭제되고, 후기를 쓰지 않은 영수증은 업로드 30일 뒤(심사 중이면 심사가 끝난 뒤) 삭제됩니다. 같은 영수증의 재사용을 막기 위한 식별값(해시)만 더 오래 보관하며, 이 값으로는 영수증 내용을 알 수 없습니다",
         "관리자 신청 증빙 서류: 심사가 끝나고 관리자 자격이 유지되는 동안, 자격이 끝나면 파기",
-        "법령에 따라 보관해야 하는 정보(예: 통신사실확인자료 등 접속 기록 3개월 이상): 해당 법령이 정한 기간",
+        "접속 기록(IP 주소, 접속 시각, 브라우저 정보): 운영자가 따로 모아 보관하지 않으며, 호스팅·인증 업체(Vercel, Supabase)가 각자 정한 기간 동안 보관합니다. 그 밖에 법령에 따라 보관해야 하는 정보는 해당 법령이 정한 기간 동안 보관합니다",
       ],
     },
     {
@@ -65,13 +65,15 @@ const ko: LegalDoc = {
     },
     {
       heading: "7. 처리 위탁과 국외 이전",
-      paragraphs: ["서비스 운영을 위해 아래 업체에 개인정보 처리를 맡기거나, 해당 업체의 서버에 개인정보를 보관합니다. 일부 서버는 국외에 있을 수 있습니다."],
+      paragraphs: [
+        "서비스 운영을 위해 아래 업체에 개인정보 처리를 맡깁니다. 이 중 일부는 개인정보를 국외에서 처리·보관합니다(국외 이전). 국외 이전은 이용자와의 계약을 이행하기 위한 처리 위탁·보관이며, 「개인정보 보호법」 제28조의8에 따라 아래 사항을 이 방침으로 알립니다.",
+      ],
       items: [
-        "Supabase Inc.: 회원 인증, 데이터베이스와 파일(영수증 이미지 등) 저장",
-        "Google LLC: 로그인(Google 계정 인증)",
-        "Resend, Inc.: 메일 발송(영수증 확인 결과 안내, 받는 분의 이메일 주소)",
-        "웹 호스팅 사업자: 서비스 서버 운영(배포 후 확정되는 대로 이 항목에 기재합니다)",
-        "이전 항목은 위 각 업체에 맡기는 정보와 같으며, 이전 시기와 방법은 서비스 이용 시 네트워크를 통한 전송입니다. 국외 이전을 원하지 않으면 서비스 이용을 중단하고 탈퇴를 요청할 수 있습니다.",
+        "Supabase Inc.(미국 법인, privacy@supabase.com): 회원 인증, 데이터베이스와 파일(영수증 이미지 등) 저장. 데이터는 대한민국 서울 리전(AWS ap-northeast-2)에 보관하므로 국외로 옮기지 않습니다.",
+        "Vercel Inc.(미국, privacy@vercel.com): 웹 호스팅과 방문 통계. 서비스 서버는 서울 리전에서 동작하지만, 접속 기록(IP 주소, 접속 시각, 브라우저 정보)과 방문 통계는 미국 등 Vercel의 서버로 옮겨져 보관될 수 있습니다.",
+        "Resend(Plus Five Five, Inc., 미국, support@resend.com): 메일 발송. 받는 분의 이메일 주소와 메일 내용(병원명, 영수증 확인 결과, 관리자 알림)이 미국으로 옮겨집니다.",
+        "Google LLC(미국, policies.google.com/privacy의 문의 양식): Google 계정으로 로그인할 때의 인증. 로그인 요청 정보가 미국 등 Google의 서버로 전송됩니다.",
+        "국외 이전 공통: 이전 시기와 방법은 서비스를 이용할 때 네트워크를 통한 전송이고, 보유 기간은 위탁 계약이 끝나거나 회원이 탈퇴할 때까지(접속 기록과 메일 발송 기록은 각 업체가 정한 기간)입니다. 국외 이전을 원하지 않으면 회원 탈퇴로 거부할 수 있으며, 이 경우 로그인이 필요한 서비스(후기 작성 등)는 이용할 수 없습니다. 로그인하지 않고 둘러볼 때도 접속 기록은 Vercel에 남습니다.",
       ],
     },
     {
@@ -101,13 +103,13 @@ const ko: LegalDoc = {
     {
       heading: "12. 문의처와 권리 구제",
       paragraphs: [
-        "개인정보 관련 문의와 불만은 {contact}로 보내 주세요. 개인정보 보호책임자는 서비스 운영자입니다.",
+        "개인정보 보호책임자: {operator}(운영자), 연락처 {contact}. 개인정보 관련 문의·불만과 열람·정정·삭제·처리정지 요청은 이 연락처로 받으며, 지체 없이 처리합니다.",
         "침해를 받으셨다면 개인정보분쟁조정위원회(1833-6972), 개인정보침해신고센터(privacy.kisa.or.kr, 118), 대검찰청(1301), 경찰청(182)에 도움을 요청할 수 있습니다.",
       ],
     },
     {
       heading: "13. 방침의 변경",
-      paragraphs: ["이 방침을 바꿀 때는 시행 7일 전부터 서비스 화면에 알립니다. 이용자에게 불리한 변경은 30일 전에 알립니다."],
+      paragraphs: ["이 방침을 바꿀 때는 시행 7일 전부터 서비스 화면에 알립니다. 이용자에게 불리한 변경은 시행 30일 전부터 서비스 화면에 알리고, 회원에게는 가입한 이메일로도 따로 알립니다."],
     },
   ],
 };
@@ -115,7 +117,7 @@ const ko: LegalDoc = {
 const en: LegalDoc = {
   title: "Privacy Policy",
   intro:
-    "KONCI (the \"Service\") treats your personal information with care and follows the Personal Information Protection Act of Korea and related laws. This policy explains what we collect and why, how we use and keep it, and what rights you have.",
+    "{operator} (the \"Operator\"), who runs KONCI (the \"Service\"), treats your personal information with care and follows the Personal Information Protection Act of Korea and related laws. This policy explains what we collect and why, how we use and keep it, and what rights you have.",
   sections: [
     {
       heading: "1. What we collect and how",
@@ -144,7 +146,7 @@ const en: LegalDoc = {
       heading: "3. Receipts and other sensitive information",
       paragraphs: [
         "Receipt photos are stored privately and are never shown to other users. To verify a review, an administrator looks at the receipt photo.",
-        "A receipt may show your treatment, so we ask for your consent before you upload one. If you do not agree you cannot write a receipt-verified review, but you can still use the rest of the Service. Please cover national ID numbers, card numbers and similar details before uploading.",
+        "A receipt may show your treatment, which is health-related (sensitive) information. Each time you upload one, we show you the purpose, the items collected, how long they are kept and your right to refuse, ask for your separate consent and record when you gave it. If you do not agree you cannot write a receipt-verified review, but you can still use the rest of the Service. Please cover national ID numbers, card numbers and similar details before uploading.",
       ],
     },
     {
@@ -161,7 +163,7 @@ const en: LegalDoc = {
         "Account details and reviews: until you leave or ask us to delete them",
         "Receipt images and check records: while the related review is published. They are deleted with the review, and receipts that never led to a review are deleted 30 days after upload (once the check is finished, if it was pending). Only a hash that stops the same receipt being reused is kept longer; it does not reveal what the receipt shows",
         "Manager proof documents: while the review is pending and the manager role lasts; deleted when the role ends",
-        "Information we must keep by law (for example access logs for at least three months): for the period the law sets",
+        "Access logs (IP address, time, browser information): we do not collect them ourselves; our hosting and authentication providers (Vercel, Supabase) keep them for the periods they set. Anything else we must keep by law is kept for the period the law sets",
       ],
     },
     {
@@ -170,13 +172,15 @@ const en: LegalDoc = {
     },
     {
       heading: "7. Processors and transfers abroad",
-      paragraphs: ["We rely on the companies below to run the Service, and your information is stored on their servers. Some servers may be outside Korea."],
+      paragraphs: [
+        "We rely on the companies below to run the Service. Some of them process or store personal information outside Korea (a transfer abroad). These transfers are processing and storage we entrust to them to provide the Service to you, and as Article 28-8 of the Personal Information Protection Act requires, this policy sets out the details below.",
+      ],
       items: [
-        "Supabase Inc.: sign-in, database and file storage (including receipt images)",
-        "Google LLC: sign-in (Google account authentication)",
-        "Resend, Inc.: sending email (the result of your receipt check, to your email address)",
-        "Web hosting provider: running the Service (this entry will be completed once hosting is finalized)",
-        "The information transferred is what is listed for each company above, sent over the network when you use the Service. If you do not want your information handled abroad, stop using the Service and ask us to delete your account.",
+        "Supabase Inc. (a US company, privacy@supabase.com): sign-in, database and file storage (including receipt images). The data is stored in the Seoul region of Korea (AWS ap-northeast-2) and is not moved abroad.",
+        "Vercel Inc. (USA, privacy@vercel.com): web hosting and visit statistics. The Service's server runs in the Seoul region, but access logs (IP address, time, browser information) and visit statistics may be moved to and kept on Vercel's servers in the USA and elsewhere.",
+        "Resend (Plus Five Five, Inc., USA, support@resend.com): sending email. The recipient's email address and the content of the mail (clinic name, receipt check result, administrator alerts) are moved to the USA.",
+        "Google LLC (USA, contact form at policies.google.com/privacy): authentication when you sign in with Google. The sign-in request is sent to Google's servers in the USA and elsewhere.",
+        "For all transfers abroad: the information is sent over the network when you use the Service, and kept until the contract with the company ends or you leave (access logs and email records for the periods each company sets). You can refuse a transfer abroad by deleting your account, but then you cannot use the features that need sign-in, such as writing reviews. Access logs are kept by Vercel even when you browse without signing in.",
       ],
     },
     {
@@ -204,13 +208,13 @@ const en: LegalDoc = {
     {
       heading: "12. Contact and remedies",
       paragraphs: [
-        "Send privacy questions and complaints to {contact}. The Service operator is the person responsible for privacy protection.",
+        "Person responsible for privacy protection: {operator} (the Operator), {contact}. Send privacy questions, complaints and requests to see, correct, delete or stop processing your information to this address; we act on them without delay.",
         "If your rights are violated you can also contact the Personal Information Dispute Mediation Committee (1833-6972), the Personal Information Infringement Report Center (privacy.kisa.or.kr, 118), the Supreme Prosecutors' Office (1301) or the National Police Agency (182).",
       ],
     },
     {
       heading: "13. Changes",
-      paragraphs: ["We announce changes in the Service at least 7 days before they take effect, and at least 30 days before changes that are less favorable to you."],
+      paragraphs: ["We announce changes in the Service at least 7 days before they take effect. Changes that are less favorable to you are announced at least 30 days before, and members are also told individually at the email address they signed up with."],
     },
   ],
 };
@@ -218,7 +222,7 @@ const en: LegalDoc = {
 const ja: LegalDoc = {
   title: "プライバシーポリシー",
   intro:
-    "KONCI(以下「本サービス」)は、利用者の個人情報を大切に扱い、韓国の個人情報保護法などの関連法令に従います。本ポリシーでは、どのような情報をなぜ収集し、どのように利用・保管するか、また利用者にどのような権利があるかを説明します。",
+    "KONCI(以下「本サービス」)を運営する{operator}(以下「運営者」)は、利用者の個人情報を大切に扱い、韓国の個人情報保護法などの関連法令に従います。本ポリシーでは、どのような情報をなぜ収集し、どのように利用・保管するか、また利用者にどのような権利があるかを説明します。",
   sections: [
     {
       heading: "1. 収集する個人情報と方法",
@@ -247,7 +251,7 @@ const ja: LegalDoc = {
       heading: "3. 領収書などセンシティブな情報の扱い",
       paragraphs: [
         "領収書の写真は非公開のストレージに保管され、他の利用者には表示されません。口コミの検証のため、管理者が領収書の写真を直接確認します。",
-        "領収書には診療内容が含まれることがあるため、アップロード前にこの処理への同意をお願いしています。同意されない場合、領収書認証が必要な口コミは書けませんが、その他の機能は引き続き利用できます。マイナンバー相当の番号やカード番号などは隠してアップロードすることをおすすめします。",
+        "領収書には診療内容など健康に関する情報(センシティブ情報)が含まれることがあるため、アップロードのたびに利用目的・項目・保有期間・同意を拒否する権利を画面で別途ご案内して個別に同意をいただき、同意した日時を記録します。同意されない場合、領収書認証が必要な口コミは書けませんが、その他の機能は引き続き利用できます。マイナンバー相当の番号やカード番号などは隠してアップロードすることをおすすめします。",
       ],
     },
     {
@@ -264,7 +268,7 @@ const ja: LegalDoc = {
         "会員情報と口コミ:退会または削除の依頼まで",
         "領収書画像と審査記録:該当の口コミが掲載されている間。口コミを削除すると一緒に削除され、口コミを書かなかった領収書はアップロードの30日後(審査中の場合は審査の終了後)に削除されます。同じ領収書の再利用を防ぐ識別値(ハッシュ)のみ、より長く保管します。この値から領収書の内容は分かりません",
         "管理者申請の証明書類:審査中および管理者資格が続く間。資格が終了したら破棄",
-        "法令により保管が必要な情報(例:アクセス記録を3か月以上):法令が定める期間",
+        "アクセス記録(IPアドレス、時刻、ブラウザ情報):運営者が独自に収集・保管することはなく、ホスティング・認証事業者(Vercel、Supabase)がそれぞれ定める期間保管します。その他、法令により保管が必要な情報は法令が定める期間保管します",
       ],
     },
     {
@@ -273,13 +277,15 @@ const ja: LegalDoc = {
     },
     {
       heading: "7. 処理の委託と国外への移転",
-      paragraphs: ["サービス運営のため、以下の事業者に個人情報の処理を委託し、または各事業者のサーバーに保管します。一部のサーバーは国外にある場合があります。"],
+      paragraphs: [
+        "サービス運営のため、以下の事業者に個人情報の処理を委託します。このうち一部は個人情報を国外で処理・保管します(国外移転)。国外移転は利用者との契約を履行するための処理の委託・保管であり、韓国の個人情報保護法第28条の8に基づき、以下の事項を本ポリシーでお知らせします。",
+      ],
       items: [
-        "Supabase Inc.:会員認証、データベースとファイル(領収書画像など)の保管",
-        "Google LLC:ログイン(Googleアカウント認証)",
-        "Resend, Inc.:メール送信(領収書の確認結果のお知らせ、受信者のメールアドレス)",
-        "Webホスティング事業者:サービスサーバーの運営(確定次第、この項目に記載します)",
-        "移転される情報は上記各社に委ねる情報と同じで、サービス利用時にネットワークを通じて送信されます。国外での取り扱いを望まない場合は、利用を中止し、退会を依頼してください。",
+        "Supabase Inc.(米国法人、privacy@supabase.com):会員認証、データベースとファイル(領収書画像など)の保管。データは韓国ソウルリージョン(AWS ap-northeast-2)に保管し、国外には移転しません。",
+        "Vercel Inc.(米国、privacy@vercel.com):Webホスティングと訪問統計。サービスのサーバーはソウルリージョンで動作しますが、アクセス記録(IPアドレス、時刻、ブラウザ情報)と訪問統計は米国などのVercelのサーバーに移転・保管されることがあります。",
+        "Resend(Plus Five Five, Inc.、米国、support@resend.com):メール送信。受信者のメールアドレスとメールの内容(医療機関名、領収書の確認結果、管理者への通知)が米国に移転されます。",
+        "Google LLC(米国、policies.google.com/privacy の問い合わせフォーム):Googleアカウントでログインする際の認証。ログインのリクエストが米国などのGoogleのサーバーに送信されます。",
+        "国外移転の共通事項:移転の時期と方法はサービス利用時のネットワークを通じた送信で、保有期間は委託契約の終了または退会までです(アクセス記録とメール送信記録は各社が定める期間)。国外移転を望まない場合は退会により拒否できますが、その場合ログインが必要な機能(口コミの投稿など)は利用できません。ログインせずに閲覧する場合も、アクセス記録はVercelに残ります。",
       ],
     },
     {
@@ -307,13 +313,13 @@ const ja: LegalDoc = {
     {
       heading: "12. お問い合わせ先と救済手段",
       paragraphs: [
-        "個人情報に関するお問い合わせ・苦情は {contact} までお送りください。個人情報保護責任者はサービス運営者です。",
+        "個人情報保護責任者:{operator}(運営者)、連絡先 {contact}。個人情報に関するお問い合わせ・苦情、閲覧・訂正・削除・処理停止のご依頼はこの連絡先で受け付け、遅滞なく対応します。",
         "権利の侵害を受けた場合は、個人情報紛争調停委員会(1833-6972)、個人情報侵害申告センター(privacy.kisa.or.kr、118)、最高検察庁(1301)、警察庁(182)にも相談できます。",
       ],
     },
     {
       heading: "13. ポリシーの変更",
-      paragraphs: ["本ポリシーを変更する場合は、施行の7日前からサービス上でお知らせします。利用者に不利な変更は30日前にお知らせします。"],
+      paragraphs: ["本ポリシーを変更する場合は、施行の7日前からサービス上でお知らせします。利用者に不利な変更は施行の30日前からサービス上でお知らせし、会員には登録したメールアドレスにも個別にお知らせします。"],
     },
   ],
 };
@@ -321,7 +327,7 @@ const ja: LegalDoc = {
 const zh: LegalDoc = {
   title: "隐私政策",
   intro:
-    "KONCI(以下简称“本服务”)重视用户的个人信息,并遵守韩国《个人信息保护法》等相关法律。本政策说明我们收集哪些信息、为何收集、如何使用和保存,以及您享有哪些权利。",
+    "运营 KONCI(以下简称“本服务”)的{operator}(以下简称“运营者”)重视用户的个人信息,并遵守韩国《个人信息保护法》等相关法律。本政策说明我们收集哪些信息、为何收集、如何使用和保存,以及您享有哪些权利。",
   sections: [
     {
       heading: "1. 收集的个人信息与方式",
@@ -350,7 +356,7 @@ const zh: LegalDoc = {
       heading: "3. 收据等敏感信息的处理",
       paragraphs: [
         "收据照片保存在非公开的存储中,不会向其他用户显示。为核验评价,管理员会直接查看收据照片。",
-        "收据可能包含诊疗内容,因此在您上传前会征求您对该处理的同意。如不同意,则无法撰写需要收据认证的评价,但仍可使用其他功能。建议上传前遮盖身份证号、银行卡号等信息。",
+        "收据可能包含诊疗内容等与健康有关的信息(敏感信息),因此每次上传时,我们都会在页面上单独告知收集和使用的目的、项目、保存期限以及您拒绝同意的权利,另行征得您的同意,并记录同意的时间。如不同意,则无法撰写需要收据认证的评价,但仍可使用其他功能。建议上传前遮盖身份证号、银行卡号等信息。",
       ],
     },
     {
@@ -367,7 +373,7 @@ const zh: LegalDoc = {
         "会员信息与评价:直至您退出或要求删除",
         "收据图片与审核记录:在相关评价发布期间。删除评价时一并删除;未用于撰写评价的收据在上传 30 天后删除(审核中的在审核结束后)。仅保留用于防止同一收据重复使用的标识值(哈希),保存时间更长,无法据此得知收据内容",
         "管理员申请的证明文件:审核期间及管理员资格持续期间,资格终止后销毁",
-        "依法必须保存的信息(例如访问记录至少三个月):法律规定的期限",
+        "访问记录(IP 地址、访问时间、浏览器信息):运营者不另行收集保存,由托管和认证服务商(Vercel、Supabase)按各自规定的期限保存。其他依法必须保存的信息按法律规定的期限保存",
       ],
     },
     {
@@ -376,13 +382,15 @@ const zh: LegalDoc = {
     },
     {
       heading: "7. 委托处理与向境外传输",
-      paragraphs: ["为运营本服务,我们委托以下公司处理个人信息,或将个人信息存放在这些公司的服务器上。部分服务器可能位于韩国境外。"],
+      paragraphs: [
+        "为运营本服务,我们委托以下公司处理个人信息,其中部分公司会在韩国境外处理和保存个人信息(向境外传输)。这些传输是为履行与您的合同而进行的委托处理和保存,我们根据韩国《个人信息保护法》第28条之8,在本政策中告知以下事项。",
+      ],
       items: [
-        "Supabase Inc.:会员认证、数据库与文件(含收据图片)存储",
-        "Google LLC:登录(Google 账号认证)",
-        "Resend, Inc.:发送邮件(收据审核结果通知,收件人的邮箱地址)",
-        "网站托管服务商:运行服务器(托管确定后会在此补充)",
-        "传输的信息与上述各公司所处理的信息相同,在您使用本服务时通过网络传送。如不希望信息在境外处理,请停止使用并要求注销账号。",
+        "Supabase Inc.(美国公司,privacy@supabase.com):会员认证、数据库与文件(含收据图片)存储。数据保存在韩国首尔区域(AWS ap-northeast-2),不会传输到境外。",
+        "Vercel Inc.(美国,privacy@vercel.com):网站托管和访问统计。本服务的服务器在首尔区域运行,但访问记录(IP 地址、访问时间、浏览器信息)和访问统计可能会传输并保存在 Vercel 位于美国等地的服务器上。",
+        "Resend(Plus Five Five, Inc.,美国,support@resend.com):发送邮件。收件人的邮箱地址和邮件内容(医院名称、收据审核结果、管理员通知)会传输到美国。",
+        "Google LLC(美国,policies.google.com/privacy 中的联系表单):使用 Google 账号登录时的认证。登录请求会发送到 Google 位于美国等地的服务器。",
+        "境外传输的共同事项:传输时间和方式为使用本服务时通过网络传送,保存期限至委托合同终止或您注销账号为止(访问记录和邮件发送记录按各公司规定的期限)。如不希望向境外传输,可通过注销账号拒绝,但此后将无法使用需要登录的功能(如撰写评价)。未登录浏览时,访问记录也会保存在 Vercel。",
       ],
     },
     {
@@ -410,13 +418,13 @@ const zh: LegalDoc = {
     {
       heading: "12. 联系方式与救济途径",
       paragraphs: [
-        "有关个人信息的咨询和投诉,请发送至 {contact}。个人信息保护负责人为服务运营者。",
+        "个人信息保护负责人:{operator}(运营者),联系方式 {contact}。有关个人信息的咨询、投诉以及查阅、更正、删除、停止处理的请求,请发送至该联系方式,我们会及时处理。",
         "如权益受到侵害,您还可以向个人信息纠纷调解委员会(1833-6972)、个人信息侵权举报中心(privacy.kisa.or.kr,118)、最高检察厅(1301)、警察厅(182)寻求帮助。",
       ],
     },
     {
       heading: "13. 政策的变更",
-      paragraphs: ["修改本政策时,我们会在生效前至少 7 天在服务中公告;对用户不利的修改,将提前至少 30 天公告。"],
+      paragraphs: ["修改本政策时,我们会在生效前至少 7 天在服务中公告;对用户不利的修改,将提前至少 30 天在服务中公告,并另行发送邮件至会员注册时的邮箱。"],
     },
   ],
 };

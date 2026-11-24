@@ -60,6 +60,7 @@ npm run dev                  # http://localhost:3000
 | `CRON_SECRET` | 배포 시 | 매일 영수증을 정리하는 예약 작업(`vercel.json`)의 비밀값. 없으면 정리가 돌지 않습니다 |
 | `NEXT_PUBLIC_SITE_URL` | 배포 시 | canonical·사이트맵 기준 주소 (기본 `http://localhost:3000`) |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | 배포 시 | 약관·방침에 표시되는 문의 연락처 (없으면 자리표시 주소) |
+| `NEXT_PUBLIC_OPERATOR_NAME` | 배포 시 | 약관·방침에 표시되는 운영자 겸 개인정보 보호책임자 이름 (법정 기재사항, 없으면 "KONCI") |
 
 `.env.local`은 git에서 제외됩니다. **키를 저장소에 커밋하지 마세요.**
 

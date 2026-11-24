@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { Camera } from "lucide-react";
+import { RECEIPT_CONSENT_VERSION } from "@/lib/legal/consent";
 
 type Text = {
   receiptLabel: string;
@@ -13,6 +14,8 @@ type Text = {
   status: Record<string, string>;
   errors: Record<string, string>;
   reasons: Record<string, string>;
+  /** What the member agrees to: purpose, items, retention and the right to refuse, shown above the checkbox. */
+  consentNotice: { title: string; items: string[] };
   /** Consent sentence split around the privacy-policy link: [before, after]. */
   consent: string[];
   consentRequired: string;
@@ -39,10 +42,12 @@ export function ReceiptUploader({ hospitalId, lang, text }: { hospitalId: string
       const body = new FormData();
       body.set("hospitalId", hospitalId);
       body.set("file", file);
+      body.set("consent", RECEIPT_CONSENT_VERSION);
       const res = await fetch("/api/receipts", { method: "POST", body });
       const json = await res.json();
       if (!res.ok) {
-        setOutcome({ kind: "error", message: text.errors[json.error] ?? text.errors.generic });
+        const message = json.error === "consent" ? text.consentRequired : (text.errors[json.error] ?? text.errors.generic);
+        setOutcome({ kind: "error", message });
       } else {
         setOutcome({
           kind: json.status === "pending" ? "wait" : "ok",
@@ -83,6 +88,16 @@ export function ReceiptUploader({ hospitalId, lang, text }: { hospitalId: string
       )}
       <p className="text-[11px] text-muted">{text.receiptHelp}</p>
       <p className="text-[11px] text-muted">{text.receiptPrivacy}</p>
+      <section aria-labelledby="receipt-consent-title" className="rounded-sm border border-border bg-white p-3 text-[11px] leading-relaxed text-muted">
+        <h3 id="receipt-consent-title" className="mb-1 text-[12px] font-bold text-foreground">
+          {text.consentNotice.title}
+        </h3>
+        <ul className="list-disc space-y-0.5 pl-4">
+          {text.consentNotice.items.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </section>
       <label className="flex items-start gap-2 text-[12px] leading-relaxed">
         <input
           type="checkbox"

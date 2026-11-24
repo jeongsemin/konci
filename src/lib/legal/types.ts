@@ -14,7 +14,7 @@ export type LegalDoc = {
 };
 
 /** Date the current texts take effect (YYYY-MM-DD). Change it whenever the texts change. */
-export const LEGAL_EFFECTIVE_DATE = "2026-11-12";
+export const LEGAL_EFFECTIVE_DATE = "2026-11-23";
 
 /** Token replaced by the operator's contact address. */
 export const CONTACT_TOKEN = "{contact}";
@@ -24,9 +24,20 @@ export function contactEmail(): string {
   return process.env.NEXT_PUBLIC_CONTACT_EMAIL || "contact@konci.example";
 }
 
-/** Fills the contact token in every string of a document. */
-export function fillContact(doc: LegalDoc, email: string): LegalDoc {
-  const fill = (s: string) => s.replaceAll(CONTACT_TOKEN, email);
+/** Token replaced by the operator's name (a person or a business). */
+export const OPERATOR_TOKEN = "{operator}";
+
+/**
+ * Who runs the service and answers for privacy, shown in the documents as the law asks.
+ * Set NEXT_PUBLIC_OPERATOR_NAME before launch (the operator's name, or the business name and the person in charge).
+ */
+export function operatorName(): string {
+  return process.env.NEXT_PUBLIC_OPERATOR_NAME?.trim() || "KONCI";
+}
+
+/** Fills the contact and operator tokens in every string of a document. */
+export function fillContact(doc: LegalDoc, email: string, operator = operatorName()): LegalDoc {
+  const fill = (s: string) => s.replaceAll(CONTACT_TOKEN, email).replaceAll(OPERATOR_TOKEN, operator);
   return {
     title: doc.title,
     intro: fill(doc.intro),

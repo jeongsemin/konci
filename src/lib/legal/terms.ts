@@ -6,7 +6,7 @@ import type { LegalDoc } from "./types.ts";
 const ko: LegalDoc = {
   title: "이용약관",
   intro:
-    "이 약관은 KONCI(이하 \"서비스\")를 이용하는 데 필요한 서비스 운영자(이하 \"운영자\")와 이용자의 권리, 의무, 책임을 정합니다. 서비스를 이용하면 이 약관에 동의한 것으로 봅니다.",
+    "이 약관은 KONCI(이하 \"서비스\")를 이용하는 데 필요한, 서비스를 운영하는 {operator}(이하 \"운영자\")와 이용자의 권리, 의무, 책임을 정합니다. 서비스를 이용하면 이 약관에 동의한 것으로 봅니다.",
   sections: [
     {
       heading: "1. 서비스의 내용",
@@ -49,7 +49,7 @@ const ko: LegalDoc = {
       heading: "6. 신고와 게시물 조치",
       items: [
         "누구든 규칙에 어긋난다고 생각하는 후기를 신고할 수 있습니다.",
-        "병원이나 제3자가 자신의 권리를 침해한다고 주장하며 요청하면, 운영자는 해당 게시물을 임시로 숨기고(임시조치) 이용자에게 알릴 수 있습니다.",
+        "병원이나 제3자가 사생활 침해나 명예훼손 등 자신의 권리를 침해한다고 소명하며 삭제를 요청하면, 운영자는 해당 게시물을 최대 30일 동안 숨기고(임시조치) 요청한 사람과 글쓴이에게 알립니다. 글쓴이는 그 기간 안에 {contact}로 이의를 제기해 다시 게시해 달라고 요청할 수 있으며, 운영자는 양쪽의 주장을 검토해 다시 게시하거나 삭제하고 그 결과를 알립니다.",
         "운영자는 규칙을 어긴 후기를 숨기거나 삭제하고, 반복되는 위반에는 계정 이용을 정지할 수 있습니다.",
       ],
     },
@@ -90,7 +90,7 @@ const ko: LegalDoc = {
     },
     {
       heading: "12. 약관의 변경",
-      paragraphs: ["약관을 바꿀 때는 시행 7일 전부터 서비스 화면에 알립니다. 이용자에게 불리한 변경은 30일 전에 알리며, 이용자가 시행일까지 거부 의사를 밝히지 않고 서비스를 계속 이용하면 동의한 것으로 봅니다."],
+      paragraphs: ["약관을 바꿀 때는 시행 7일 전부터 서비스 화면에 알립니다. 이용자에게 불리한 변경은 시행 30일 전부터 서비스 화면에 알리고, 회원에게는 가입한 이메일로도 따로 알립니다. 변경에 동의하지 않으면 시행일 전에 회원 탈퇴할 수 있으며, 시행일까지 거부 의사를 밝히지 않고 서비스를 계속 이용하면 동의한 것으로 봅니다."],
     },
     {
       heading: "13. 준거법과 관할, 문의",
@@ -105,7 +105,7 @@ const ko: LegalDoc = {
 const en: LegalDoc = {
   title: "Terms of Service",
   intro:
-    "These terms set out the rights, duties and responsibilities between the operator of KONCI (the \"Service\", the \"Operator\") and its users. By using the Service you agree to these terms.",
+    "These terms set out the rights, duties and responsibilities between {operator}, who runs KONCI (the \"Operator\" and the \"Service\"), and its users. By using the Service you agree to these terms.",
   sections: [
     {
       heading: "1. What the Service is",
@@ -148,7 +148,7 @@ const en: LegalDoc = {
       heading: "6. Reports and actions on posts",
       items: [
         "Anyone can report a review they think breaks the rules.",
-        "If a clinic or other third party says a post infringes their rights, the Operator may hide it temporarily (a temporary measure) and tell the author.",
+        "If a clinic or other third party shows that a post infringes their rights, for example their privacy or reputation, and asks for it to be removed, the Operator hides the post for up to 30 days (a temporary measure) and tells both the requester and the author. Within that period the author can object at {contact} and ask for the post to be restored; the Operator then weighs both sides, restores or deletes the post and tells them the result.",
         "The Operator may hide or delete reviews that break the rules and may suspend accounts for repeated violations.",
       ],
     },
@@ -189,7 +189,7 @@ const en: LegalDoc = {
     },
     {
       heading: "12. Changes to these terms",
-      paragraphs: ["We announce changes in the Service at least 7 days before they take effect, and at least 30 days before changes that are less favorable to you. If you keep using the Service after the effective date without objecting, you are treated as having agreed."],
+      paragraphs: ["We announce changes in the Service at least 7 days before they take effect. Changes that are less favorable to you are announced at least 30 days before, and members are also told individually at the email address they signed up with. If you do not agree you can delete your account before the effective date; if you keep using the Service after the effective date without objecting, you are treated as having agreed."],
     },
     {
       heading: "13. Governing law, courts and contact",
@@ -204,7 +204,7 @@ const en: LegalDoc = {
 const ja: LegalDoc = {
   title: "利用規約",
   intro:
-    "本規約は、KONCI(以下「本サービス」)の運営者(以下「運営者」)と利用者との間の権利、義務、責任を定めるものです。本サービスを利用することで、本規約に同意したものとみなします。",
+    "本規約は、KONCI(以下「本サービス」)を運営する{operator}(以下「運営者」)と利用者との間の権利、義務、責任を定めるものです。本サービスを利用することで、本規約に同意したものとみなします。",
   sections: [
     {
       heading: "1. サービスの内容",
@@ -247,7 +247,7 @@ const ja: LegalDoc = {
       heading: "6. 通報と投稿への措置",
       items: [
         "どなたでも、ルールに反すると思う口コミを通報できます。",
-        "医療機関や第三者が権利侵害を主張して求めた場合、運営者はその投稿を一時的に非表示にし(一時措置)、投稿者に知らせることがあります。",
+        "医療機関や第三者が、プライバシーの侵害や名誉毀損など自らの権利の侵害を疎明して削除を求めた場合、運営者はその投稿を最長30日間非表示にし(一時措置)、請求者と投稿者に知らせます。投稿者はその期間内に {contact} へ異議を申し立てて再掲載を求めることができ、運営者は双方の主張を検討して再掲載または削除し、その結果を知らせます。",
         "運営者は、ルールに反する口コミを非表示または削除し、違反が繰り返される場合はアカウントの利用を停止することがあります。",
       ],
     },
@@ -288,7 +288,7 @@ const ja: LegalDoc = {
     },
     {
       heading: "12. 規約の変更",
-      paragraphs: ["規約を変更する場合は、施行の7日前からサービス上でお知らせします。利用者に不利な変更は30日前にお知らせし、施行日までに拒否の意思を示さず利用を続けた場合は同意したものとみなします。"],
+      paragraphs: ["規約を変更する場合は、施行の7日前からサービス上でお知らせします。利用者に不利な変更は施行の30日前からサービス上でお知らせし、会員には登録したメールアドレスにも個別にお知らせします。変更に同意しない場合は施行日前に退会でき、施行日までに拒否の意思を示さず利用を続けた場合は同意したものとみなします。"],
     },
     {
       heading: "13. 準拠法、管轄、お問い合わせ",
@@ -303,7 +303,7 @@ const ja: LegalDoc = {
 const zh: LegalDoc = {
   title: "服务条款",
   intro:
-    "本条款规定 KONCI(以下简称“本服务”)的运营者(以下简称“运营者”)与用户之间的权利、义务和责任。使用本服务即视为同意本条款。",
+    "本条款规定运营 KONCI(以下简称“本服务”)的{operator}(以下简称“运营者”)与用户之间的权利、义务和责任。使用本服务即视为同意本条款。",
   sections: [
     {
       heading: "1. 服务内容",
@@ -346,7 +346,7 @@ const zh: LegalDoc = {
       heading: "6. 举报与内容处理",
       items: [
         "任何人都可以举报其认为违反规则的评价。",
-        "如医院或其他第三方主张内容侵犯其权利并提出请求,运营者可以暂时隐藏该内容(临时措施)并通知作者。",
+        "如医院或其他第三方说明内容侵犯其隐私、名誉等权利并要求删除,运营者会将该内容隐藏最多 30 天(临时措施),并通知请求人和作者。作者可在此期间向 {contact} 提出异议,要求恢复发布;运营者会审查双方的主张,决定恢复或删除,并告知结果。",
         "运营者可以隐藏或删除违反规则的评价,对反复违规的账号可以暂停使用。",
       ],
     },
@@ -387,7 +387,7 @@ const zh: LegalDoc = {
     },
     {
       heading: "12. 条款的变更",
-      paragraphs: ["修改条款时,我们会在生效前至少 7 天在服务中公告;对用户不利的修改将提前至少 30 天公告。如用户在生效日前未表示反对而继续使用,则视为同意。"],
+      paragraphs: ["修改条款时,我们会在生效前至少 7 天在服务中公告;对用户不利的修改将提前至少 30 天在服务中公告,并另行发送邮件至会员注册时的邮箱。如不同意修改,可在生效日前注销账号;如在生效日前未表示反对而继续使用,则视为同意。"],
     },
     {
       heading: "13. 适用法律、管辖与联系方式",

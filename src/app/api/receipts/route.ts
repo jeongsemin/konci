@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { NextResponse, type NextRequest } from "next/server";
 import { notifyAdmins } from "@/lib/admin-notify";
+import { RECEIPT_CONSENT_VERSION } from "@/lib/legal/consent";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { readReceipt } from "@/lib/clova-ocr";
@@ -17,6 +18,8 @@ export async function POST(request: NextRequest) {
 
   const form = await request.formData();
   const hospitalId = String(form.get("hospitalId") ?? "");
+  // Separate consent to processing the receipt (sensitive information) must be given for this version of the text.
+  if (form.get("consent") !== RECEIPT_CONSENT_VERSION) return NextResponse.json({ error: "consent" }, { status: 400 });
   const file = form.get("file");
   if (!(file instanceof File) || !isAcceptableSize(file.size)) {
     return NextResponse.json({ error: "badFile" }, { status: 400 });
@@ -93,6 +96,8 @@ export async function POST(request: NextRequest) {
       ocr_total: ocr?.parsed.total ?? null,
       match_score: score,
       ocr_raw: { reasons, clova: ocr?.raw ?? null },
+      consented_at: new Date().toISOString(),
+      consent_version: RECEIPT_CONSENT_VERSION,
     })
     .select("id, status")
     .single();
