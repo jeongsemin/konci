@@ -1034,8 +1034,8 @@
     "contactLabel": "문의",
     "loginAgree": [
       "만 14세 이상이며 ",
-      "과 ",
-      "에 동의합니다."
+      "에 동의하고 ",
+      "을 확인했습니다."
     ],
     "receiptConsentNotice": {
       "title": "민감정보(건강정보) 수집·이용 안내",

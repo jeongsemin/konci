@@ -22,6 +22,9 @@ const ko: LegalDoc = {
     },
     {
       heading: "2. 이용 목적",
+      paragraphs: [
+        "로그인할 때 받는 필수 정보는 회원으로서 서비스를 이용하는 계약을 이행하는 데 꼭 필요한 정보라서, 별도의 동의 없이 아래 목적에 처리합니다(개인정보 보호법 제15조 제1항 제4호). 프로필의 선택 정보는 이용자가 직접 입력한 경우에만 처리하며 언제든지 지울 수 있고, 영수증(민감정보)은 아래 3번처럼 따로 동의를 받습니다.",
+      ],
       items: [
         "회원 식별과 로그인 유지, 부정 이용 방지",
         "영수증으로 실제 방문을 확인하고 후기를 게시하기 위한 검증(관리자가 영수증을 직접 확인)",
@@ -135,6 +138,9 @@ const en: LegalDoc = {
     },
     {
       heading: "2. Why we use it",
+      paragraphs: [
+        "The required information we receive when you sign in is needed to perform our agreement to provide the Service to you as a member, so we process it for the purposes below without asking for separate consent (Personal Information Protection Act, Article 15(1)(4)). Optional profile information is processed only if you enter it yourself, and you can delete it at any time. Receipts (sensitive information) are handled only with separate consent, as described in section 3.",
+      ],
       items: [
         "To identify members, keep you signed in and prevent misuse",
         "To confirm that a visit really happened through the receipt before a review is published (an administrator checks the receipt)",
@@ -242,6 +248,9 @@ const ja: LegalDoc = {
     },
     {
       heading: "2. 利用目的",
+      paragraphs: [
+        "ログイン時に受け取る必須情報は、会員としてサービスを利用する契約の履行に必要な情報であるため、別途の同意なく以下の目的で処理します(個人情報保護法第15条第1項第4号)。プロフィールの任意情報は利用者が自ら入力した場合にのみ処理し、いつでも削除できます。領収書(センシティブ情報)は、下記3のとおり別途同意を得て処理します。",
+      ],
       items: [
         "会員の識別、ログイン状態の維持、不正利用の防止",
         "領収書による実際の受診の確認と口コミ掲載のための検証(管理者が領収書を直接確認)",
@@ -349,6 +358,9 @@ const zh: LegalDoc = {
     },
     {
       heading: "2. 使用目的",
+      paragraphs: [
+        "登录时收到的必填信息是履行会员服务使用合同所必需的信息,因此无需另行同意即用于以下目的(《个人信息保护法》第15条第1款第4项)。个人资料中的选填信息仅在用户自行填写时处理,并可随时删除。收据(敏感信息)按下文第3条另行取得同意后处理。",
+      ],
       items: [
         "识别会员、保持登录状态、防止滥用",
         "通过收据确认确实到访,并在发布评价前进行核验(由管理员直接查看收据)",

@@ -1033,8 +1033,8 @@
     "effective": "Effective",
     "contactLabel": "Contact",
     "loginAgree": [
-      "I am 14 or older and I agree to the ",
-      " and the ",
+      "I am 14 or older, I agree to the ",
+      " and I have read the ",
       "."
     ],
     "receiptConsentNotice": {
